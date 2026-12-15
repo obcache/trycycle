@@ -1,0 +1,8 @@
+{
+  "appName": "trycycle",
+  "tagline": "Try this cycle",
+  "fileBaseName": "trycycle",
+  "appExecutable": "trycycle.exe",
+  "logoPath": "assets/brand/logo.png",
+  "payloadDir": "dist/app"
+}

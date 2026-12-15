@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "stack": "custom",
+  "platform": "windows",
+  "theme": "vscode-dark",
+  "density": "touch",
+  "layout": "dashboard",
+  "primarySurface": "mixed",
+  "overlays": "inline",
+  "chrome": "custom",
+  "scrollbars": "themed",
+  "tray": "none",
+  "branding": "generate",
+  "iconStates": "single",
+  "visualStyle": "industrial",
+  "settings": "persisted",
+  "storage": "json",
+  "users": "single",
+  "authentication": "none",
+  "authorization": "none",
+  "adminSetup": "none",
+  "adminUsername": "",
+  "deployment": "desktop",
+  "packaging": "inno",
+  "interchange": "none",
+  "connectivity": "offline",
+  "testing": "standard",
+  "notes": "",
+  "integrations": {
+    "sqliteProvider": "auto"
+  },
+  "architecture": {
+    "applicationType": "local",
+    "hosting": "none",
+    "databaseAvailability": "none",
+    "selection": "custom",
+    "frontend": "electron",
+    "backend": "none",
+    "database": "json",
+    "connection": "local-ipc",
+    "capabilitiesAssumed": false
+  },
+  "builder": {
+    "serverConstraints": {
+      "enabled": false,
+      "hosting": "flexible",
+      "databases": "both"
+    },
+    "advisories": []
+  },
+  "resolvedIntegrations": {
+    "schemaVersion": 1,
+    "sqlite": null,
+    "decisions": []
+  }
+}

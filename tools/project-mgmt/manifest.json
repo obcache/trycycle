@@ -1,0 +1,306 @@
+{
+  "generator": "datum",
+  "pmIntegration": {
+    "provider": "parallax",
+    "apiUrl": "https://portal.sorryneedboost.com"
+  },
+  "generatorVersion": "0.2.0",
+  "schemaVersion": 3,
+  "generatedAt": "2026-12-15T19:29:45.439Z",
+  "project": {
+    "name": "trycycle",
+    "description": "desktop game where a clown on a unicycle juggling bowling pins has to guided left or right to keep the pins in the air",
+    "displayName": "trycycle",
+    "tagline": "Try this cycle",
+    "private": false
+  },
+  "foundation": {
+    "stack": "custom",
+    "platform": "windows",
+    "theme": "vscode-dark",
+    "density": "touch",
+    "layout": "dashboard",
+    "primarySurface": "mixed",
+    "overlays": "inline",
+    "chrome": "custom",
+    "scrollbars": "themed",
+    "tray": "none",
+    "branding": "generate",
+    "iconStates": "single",
+    "visualStyle": "industrial",
+    "settings": "persisted",
+    "storage": "json",
+    "users": "single",
+    "authentication": "none",
+    "authorization": "none",
+    "adminSetup": "none",
+    "adminUsername": "",
+    "deployment": "desktop",
+    "packaging": "inno",
+    "interchange": "none",
+    "connectivity": "offline",
+    "testing": "standard",
+    "notes": "",
+    "integrations": {
+      "sqliteProvider": "auto"
+    },
+    "architecture": {
+      "applicationType": "local",
+      "hosting": "none",
+      "databaseAvailability": "none",
+      "selection": "custom",
+      "frontend": "electron",
+      "backend": "none",
+      "database": "json",
+      "connection": "local-ipc",
+      "capabilitiesAssumed": false
+    },
+    "builder": {
+      "serverConstraints": {
+        "enabled": false,
+        "hosting": "flexible",
+        "databases": "both"
+      },
+      "advisories": []
+    },
+    "resolvedIntegrations": {
+      "schemaVersion": 1,
+      "sqlite": null,
+      "decisions": []
+    }
+  },
+  "foundationPath": "docs/PROJECT_FOUNDATION.md",
+  "functionalityPath": "PROJECT_FUNCTIONALITY.md",
+  "artifactBoundary": "dist/",
+  "migrationPolicy": "Explicit, versioned and validated when persistence is implemented.",
+  "layout": {
+    "docs": [
+      "AGENTS.md",
+      "docs/dev-ledger.md",
+      "docs/developer/build.md",
+      "docs/developer/deployment.md",
+      "docs/developer/engineering-geometry.md",
+      "docs/developer/handoff.md",
+      "docs/developer/installer.md",
+      "docs/developer/pm-integration.md",
+      "docs/developer/project-gravity.md",
+      "docs/developer/testing.md",
+      "docs/developer/versioning.md",
+      "docs/developer/workflow.md",
+      "docs/manual-qa.md",
+      "docs/planning/To-do.md",
+      "docs/PROJECT_FOUNDATION.md",
+      "docs/user/UserGuide.md",
+      "PROJECT_FUNCTIONALITY.md",
+      "README.md",
+      "tools/integrations/CLIENT.md",
+      "tools/project-mgmt/README.md"
+    ],
+    "tools": [
+      "tools/integrations/CLIENT.md",
+      "tools/integrations/openapi.json",
+      "tools/integrations/parallax-sync.mjs",
+      "tools/integrations/pm-collect.mjs",
+      "tools/integrations/pm-sync.mjs",
+      "tools/packaging/build-inno.cjs",
+      "tools/packaging/prepare-inno-assets.cjs",
+      "tools/project-mgmt/commit-release.js",
+      "tools/project-mgmt/foundation.json",
+      "tools/project-mgmt/handoff.js",
+      "tools/project-mgmt/ledger.js",
+      "tools/project-mgmt/README.md",
+      "tools/project-mgmt/stack-command.js",
+      "tools/project-mgmt/todo.js",
+      "tools/project-mgmt/version-bump.js",
+      "tools/project-mgmt/version-show.js",
+      "tools/project-mgmt/version-sync.js"
+    ]
+  },
+  "files": [
+    {
+      "path": ".datum/pm-integration.json",
+      "sha256": "47891a1a8104729312045599ffad12967323a5bff95c7e9910c294880531c40c"
+    },
+    {
+      "path": ".env.example",
+      "sha256": "37da7f6906fbddb795013d7872ece2f9865507e5b1cd680b860afc4e716acc7f"
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "4716ca78b6ad1d4d74c4ef49209a05c18cef0263f2230ddb7da7a6d959d3fe27"
+    },
+    {
+      "path": ".parallax/config.example.json",
+      "sha256": "87b46d0a6ee561c49cee7959bc46a0dee89497d76044ee2988be1c0141d26355"
+    },
+    {
+      "path": ".parallax/tasks.json",
+      "sha256": "938be8a351c4f726741ab7791b5c94821b45be1fa28e42c036b72ecd32804a07"
+    },
+    {
+      "path": ".vscode/settings.json",
+      "sha256": "069a81b6a81eacd71bcdd6e45869fd2c1788eb063a4a424acda94bd4e38ba70e"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "dcc0c4b21455e0003fdaa89c6e3b4afbe90e81d7c7619f718bcc70a39ebcd1e5"
+    },
+    {
+      "path": "docs/dev-ledger.md",
+      "sha256": "284f0d7ee1ba73ff87fc9a88e4df6e2b9a82fe90d15a7c95398fb1fd1a875704"
+    },
+    {
+      "path": "docs/developer/build.md",
+      "sha256": "f4dde0069cf0135a123f56f59913a45b4deb501ee664ce28f1e6c547c2049e32"
+    },
+    {
+      "path": "docs/developer/deployment.md",
+      "sha256": "ab28c2f1af912a94724bafff8911d5c6849edf676e31d8c7bd51c64fb5143c9b"
+    },
+    {
+      "path": "docs/developer/engineering-geometry.md",
+      "sha256": "e570a44122d613eb9cb04a389749bb7af73e96fe66678ee6a6b8926335b3d9fa"
+    },
+    {
+      "path": "docs/developer/handoff.md",
+      "sha256": "2d0c8039de8be1612d872f614ee37da68640b3cc29acf0015da29797204f5b3f"
+    },
+    {
+      "path": "docs/developer/installer.md",
+      "sha256": "2d2292e2c3e10ee7e762a0fea6d7bef402935820cedeb3de65376b0e742549c9"
+    },
+    {
+      "path": "docs/developer/pm-integration.md",
+      "sha256": "a8ad76813141648aadf2f73bd00c19fd6d04ca81eb30ca0cd603286b7d3853e7"
+    },
+    {
+      "path": "docs/developer/project-gravity.md",
+      "sha256": "e37927619f21995f0bcd37005943ac5501239fc1bc7b439d0fb3133ad7b95c6a"
+    },
+    {
+      "path": "docs/developer/testing.md",
+      "sha256": "62a2102cda84e50e5afbba85b4ed4adea72bc1c95ce365c02182c5d85b824410"
+    },
+    {
+      "path": "docs/developer/versioning.md",
+      "sha256": "9f3d90eb129bbaf84c49e90667e2c02c23f9c3d7807e8191d07597a960f21d4c"
+    },
+    {
+      "path": "docs/developer/workflow.md",
+      "sha256": "a601ebe19748c4dd69a76d327f85695518b93d48b61d5fd9957722e5c1025509"
+    },
+    {
+      "path": "docs/manual-qa.md",
+      "sha256": "63254154e3d2e41a11d2b6ee8f76383af5a6c90bd51d48b1a2d046f2813f13b0"
+    },
+    {
+      "path": "docs/planning/To-do.md",
+      "sha256": "ad954c960c2fdbe5fa782801a121b0fcc557134430ca0102fe3c30f73de20cd9"
+    },
+    {
+      "path": "docs/PROJECT_FOUNDATION.md",
+      "sha256": "711a734e06a625f0eb0976ef89044668a204386d42185362299b3e54f415ffaa"
+    },
+    {
+      "path": "docs/user/UserGuide.md",
+      "sha256": "8782ba7175e20350cc0c96664bae53cd181e09e69dcdfab518137d4f007e973c"
+    },
+    {
+      "path": "installer/installer.config.json",
+      "sha256": "d0f22db58e08b8b97a102010818d97e281ba62ed531c9f589d7473db0f2e73e4"
+    },
+    {
+      "path": "installer/setup.iss",
+      "sha256": "2ab9fe30e0494733c0b2cde2f075b7ddd9ffc4110e6d3101b8422b6154b59610"
+    },
+    {
+      "path": "package.json",
+      "sha256": "b4880fef89414975b38ea6a6d2a2e077ec1edce12d28929d2eed7d346768f284"
+    },
+    {
+      "path": "PROJECT_FUNCTIONALITY.md",
+      "sha256": "1c08e68582a84b7bd47619aff243f4733af920053d52a17c97dbb0ea57abd166"
+    },
+    {
+      "path": "README.md",
+      "sha256": "662a012d026b3759055616ad71f975d31fbd1ec62171af9eef58ecea3fdd9d1c"
+    },
+    {
+      "path": "tools/integrations/CLIENT.md",
+      "sha256": "819f2a6d2cd7b76710f9e15676652d6256bbaead42978244ff2b61f20fe418b7"
+    },
+    {
+      "path": "tools/integrations/openapi.json",
+      "sha256": "8617fe90f5bbf6ed17f887157cef8fa31d8a3f432c65066193d3c07d174a8c9e"
+    },
+    {
+      "path": "tools/integrations/parallax-sync.mjs",
+      "sha256": "4ef2047943186d8e1b41954e95d8d0c204ca9998efdf3b149b193dd807c252a3"
+    },
+    {
+      "path": "tools/integrations/pm-collect.mjs",
+      "sha256": "bd23d35615647356bdf67e72f067011b9bf821c67525e614c7c9c079b2c74b59"
+    },
+    {
+      "path": "tools/integrations/pm-sync.mjs",
+      "sha256": "7891a83df26f97994bc1ffc01d9ac866768b7702daf93df34ed7cdc60f1a4550"
+    },
+    {
+      "path": "tools/packaging/build-inno.cjs",
+      "sha256": "aeb173692b126751cfad91a7cb488c6a99e5021c2fbc7141222a6cb14880bb5c"
+    },
+    {
+      "path": "tools/packaging/prepare-inno-assets.cjs",
+      "sha256": "77c9a0e440eb965c1fd7edb4f7430da4ba92508a16f0338c1cd8a73c42e575a3"
+    },
+    {
+      "path": "tools/project-mgmt/commit-release.js",
+      "sha256": "fb2c92b49c1dd89e4fa17e0a7778945f1d3ad808bf5eb70134948af8b6a61f3e"
+    },
+    {
+      "path": "tools/project-mgmt/foundation.json",
+      "sha256": "91fd13a1262f2effbf0e397ed975ca9d3d75fd0ab6e696df6fc8d3d6ec4e5043"
+    },
+    {
+      "path": "tools/project-mgmt/handoff.js",
+      "sha256": "3817b906d5a447fbab5c9fedabc3eaf6bfc93de9f14f5f7af5fd66267cdd9977"
+    },
+    {
+      "path": "tools/project-mgmt/ledger.js",
+      "sha256": "4fa67ef77551999ea655332ebd80f6388b7c66335620b624cb8bee311402200e"
+    },
+    {
+      "path": "tools/project-mgmt/README.md",
+      "sha256": "34437a580dfc1e5f8c9c41525119b1bcb9e6a8be59d7b8a8b920c4569fbe9d4a"
+    },
+    {
+      "path": "tools/project-mgmt/stack-command.js",
+      "sha256": "c68c361593309debb7e50d6d35b863d76c7c9354abbf5ed8a0d13d9fc4a1a337"
+    },
+    {
+      "path": "tools/project-mgmt/todo.js",
+      "sha256": "1e34cc860e6bb4df0f20f8278b672fea636539e1008d69fb508ac01c7446e19d"
+    },
+    {
+      "path": "tools/project-mgmt/version-bump.js",
+      "sha256": "888c79ef3cc21be03dd027c626caac62ad6a8b9479cb4cfa52be7fd4e8ffa999"
+    },
+    {
+      "path": "tools/project-mgmt/version-show.js",
+      "sha256": "4cde319f543ce13d7c8023877b78f6783154c7f13e25ff209034543e5f51207d"
+    },
+    {
+      "path": "tools/project-mgmt/version-sync.js",
+      "sha256": "9c1848f19de712b9d1b87e0c47b2eae8d994bad2e2fa556400eb83683994b288"
+    },
+    {
+      "path": "VERSION",
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    }
+  ],
+  "integrityScope": "Creation-time seed hashes; excludes this manifest, local secrets and later edits."
+}

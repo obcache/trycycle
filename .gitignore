@@ -1,0 +1,27 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.tmp/
+dist/
+build/
+release/
+*.log
+tools/project-mgmt/.codex-bundle/
+tools/project-mgmt/chat-handoffs/
+docs/handoffs/handoff-*.md
+
+# Private PM credentials, state and pending uploads
+.parallax/config.json
+.parallax/state.json
+.parallax/pending.json
+.parallax/asset-queue.json
+.parallax/*.lock
+.parallax/*.tmp
+.pm/config.json
+.pm/state.json
+.pm/pending.json
+.pm/asset-queue.json
+.pm/*.lock
+.pm/*.tmp
+.datum-backups/

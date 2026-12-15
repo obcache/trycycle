@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "apiUrl": "https://portal.sorryneedboost.com",
+  "apiKey": "",
+  "externalProjectId": "datum:trycycle",
+  "tokenEnv": "PARALLAX_API_TOKEN"
+}

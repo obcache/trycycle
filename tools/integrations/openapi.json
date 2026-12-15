@@ -1,0 +1,1691 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Parallax Integration API",
+    "version": "1",
+    "description": "Delegated scopes plus explicit project bounds and current account permissions. API contract version is independent of the app release. First slice: projects/tasks/parents/atomic source sync. Never send credentials in query arguments. Ignore unknown response properties."
+  },
+  "servers": [
+    {
+      "url": "https://portal.example.test",
+      "description": "Replace with the canonical portal base, including a subdirectory such as https://host.example/team."
+    }
+  ],
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/index.php": {
+      "get": {
+        "operationId": "readIntegrationResource",
+        "summary": "Read capabilities or authorized canonical records",
+        "description": "resource selects the response. project/task accept id or registered externalId; tasks requires projectId; task-parents requires taskId. Lists use limit/cursor and items/nextCursor. Cookies never authenticate this route.",
+        "parameters": [
+          {
+            "name": "route",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "api-v1"
+            }
+          },
+          {
+            "name": "resource",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "capabilities",
+                "projects",
+                "project",
+                "tasks",
+                "task",
+                "task-parents"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/PortalId"
+            }
+          },
+          {
+            "name": "projectId",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/PortalId"
+            }
+          },
+          {
+            "name": "taskId",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/PortalId"
+            }
+          },
+          {
+            "name": "externalId",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ExternalId"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "description": "Opaque nextCursor returned by this API."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized read, committed command, replay or validated dry run.",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalId"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "UTC Unix timestamp of the token minute-window reset."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query/body/field or missing idempotency key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, expired, revoked or account-invalidated Bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope/current account capability denies the operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown resource or record concealed by integration/account access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision/source conflict, cycle, identity mismatch or reused key with another body; no partial batch commits.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Mapped target was deleted; no automatic resurrection.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request exceeds 1 MiB or operation bounds.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "POST requires application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Per-token request budget exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalId"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "UTC Unix timestamp of the token minute-window reset."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected failure with safe request reference.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Matched upgrade or valid hosting configuration is required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "mutateIntegrationResource",
+        "summary": "Commit an explicit command or atomic source synchronization",
+        "description": "resource selects the body schema. Idempotency-Key is required. Same integration/key/canonical request replays the committed result after reauthorization; another body conflicts. project-sync supports rollback dryRun/three-way baselines. Omitted tasks/fields/parents are preserved. No inferred deletion/publication. Body limit1MiB.",
+        "parameters": [
+          {
+            "name": "route",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "api-v1"
+            }
+          },
+          {
+            "name": "resource",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "projects",
+                "tasks",
+                "task-parents",
+                "project-sync"
+              ]
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._:/-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MutationBody"
+              },
+              "examples": {
+                "sourceSync": {
+                  "summary": "Two stable source tasks in a validated atomic dry run",
+                  "value": {
+                    "project": {
+                      "id": "canonical-project-id"
+                    },
+                    "tasks": [
+                      {
+                        "externalId": "todo:stable-101",
+                        "fields": {
+                          "title": "Prepare the meeting demo",
+                          "status": "todo"
+                        },
+                        "parentExternalIds": []
+                      },
+                      {
+                        "externalId": "todo:stable-102",
+                        "fields": {
+                          "title": "Verify retries",
+                          "status": "todo"
+                        },
+                        "parentExternalIds": [
+                          "todo:stable-101"
+                        ]
+                      }
+                    ],
+                    "source": {
+                      "runId": "commit-workflow-001",
+                      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                    },
+                    "dryRun": true
+                  }
+                },
+                "taskUpdate": {
+                  "summary": "Deliberate revision-protected status update",
+                  "value": {
+                    "action": "update",
+                    "id": "canonical-task-id",
+                    "expectedRevision": 4,
+                    "fields": {
+                      "status": "done"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authorized read, committed command, replay or validated dry run.",
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalId"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "UTC Unix timestamp of the token minute-window reset."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query/body/field or missing idempotency key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, expired, revoked or account-invalidated Bearer token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope/current account capability denies the operation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown resource or record concealed by integration/account access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision/source conflict, cycle, identity mismatch or reused key with another body; no partial batch commits.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Mapped target was deleted; no automatic resurrection.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request exceeds 1 MiB or operation bounds.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "POST requires application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Per-token request budget exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortalId"
+                }
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "UTC Unix timestamp of the token minute-window reset."
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected failure with safe request reference.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Matched upgrade or valid hosting configuration is required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "Parallax opaque API token"
+      }
+    },
+    "schemas": {
+      "PortalId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 36,
+        "description": "Canonical immutable portal identifier."
+      },
+      "ExternalId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160,
+        "description": "Stable source identity within this integration and resource kind; never a mutable title or line number."
+      },
+      "Revision": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Exact revision observed before a deliberate direct edit, binding or reviewed conflict resolution."
+      },
+      "SourceMetadata": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "commit": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "repository": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "branch": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProjectPatchFields": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 50000
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high",
+              "urgent"
+            ]
+          },
+          "startOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "dueOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProjectCreateFields": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 50000
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high",
+              "urgent"
+            ]
+          },
+          "startOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "dueOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "personal",
+              "group",
+              "organization"
+            ],
+            "default": "organization"
+          },
+          "groupId": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PortalId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "accessUserIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/components/schemas/PortalId"
+            }
+          },
+          "accessGroupIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/components/schemas/PortalId"
+            }
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "TaskPatchFields": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 50000
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "todo",
+              "in-progress",
+              "done"
+            ]
+          },
+          "due": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "assigneeId": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PortalId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "TaskCreateFields": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 50000
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "todo",
+              "in-progress",
+              "done"
+            ]
+          },
+          "due": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "assigneeId": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PortalId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "SyncProject": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/PortalId"
+          },
+          "externalId": {
+            "$ref": "#/components/schemas/ExternalId"
+          },
+          "fields": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProjectPatchFields"
+              },
+              {
+                "$ref": "#/components/schemas/ProjectCreateFields"
+              }
+            ],
+            "description": "Initial audience fields are allowed only for registration. A new project requires name."
+          },
+          "expectedRevision": {
+            "$ref": "#/components/schemas/Revision"
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "id"
+            ]
+          },
+          {
+            "required": [
+              "externalId"
+            ]
+          }
+        ]
+      },
+      "SyncTask": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "$ref": "#/components/schemas/ExternalId"
+          },
+          "id": {
+            "$ref": "#/components/schemas/PortalId"
+          },
+          "expectedRevision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "fields": {
+            "$ref": "#/components/schemas/TaskPatchFields"
+          },
+          "parentExternalIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/ExternalId"
+            }
+          }
+        },
+        "required": [
+          "externalId"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "id"
+              ]
+            },
+            "then": {
+              "required": [
+                "expectedRevision"
+              ]
+            }
+          }
+        ]
+      },
+      "SyncRequest": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "$ref": "#/components/schemas/SyncProject"
+          },
+          "tasks": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/SyncTask"
+            },
+            "default": []
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceMetadata"
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "additionalProperties": false
+      },
+      "ProjectCreate": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "create"
+          },
+          "externalId": {
+            "$ref": "#/components/schemas/ExternalId"
+          },
+          "fields": {
+            "$ref": "#/components/schemas/ProjectCreateFields"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceMetadata"
+          }
+        },
+        "required": [
+          "action",
+          "fields"
+        ],
+        "additionalProperties": false
+      },
+      "ProjectUpdate": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "update"
+          },
+          "id": {
+            "$ref": "#/components/schemas/PortalId"
+          },
+          "externalId": {
+            "$ref": "#/components/schemas/ExternalId"
+          },
+          "expectedRevision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "fields": {
+            "$ref": "#/components/schemas/ProjectPatchFields"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceMetadata"
+          }
+        },
+        "required": [
+          "action",
+          "expectedRevision",
+          "fields"
+        ],
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "id"
+            ]
+          },
+          {
+            "required": [
+              "externalId"
+            ]
+          }
+        ]
+      },
+      "TaskCreate": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "create"
+          },
+          "projectId": {
+            "$ref": "#/components/schemas/PortalId"
+          },
+          "externalId": {
+            "$ref": "#/components/schemas/ExternalId"
+          },
+          "fields": {
+            "$ref": "#/components/schemas/TaskCreateFields"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceMetadata"
+          }
+        },
+        "required": [
+          "action",
+          "projectId",
+          "fields"
+        ],
+        "additionalProperties": false
+      },
+      "TaskUpdate": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "const": "update"
+          },
+          "id": {
+            "$ref": "#/components/schemas/PortalId"
+          },
+          "externalId": {
+            "$ref": "#/components/schemas/ExternalId"
+          },
+          "expectedRevision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "fields": {
+            "$ref": "#/components/schemas/TaskPatchFields"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceMetadata"
+          }
+        },
+        "required": [
+          "action",
+          "expectedRevision",
+          "fields"
+        ],
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "id"
+            ]
+          },
+          {
+            "required": [
+              "externalId"
+            ]
+          }
+        ]
+      },
+      "TaskParentsCommand": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "$ref": "#/components/schemas/PortalId"
+          },
+          "expectedRevision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "parentIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/PortalId"
+            }
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceMetadata"
+          }
+        },
+        "required": [
+          "taskId",
+          "expectedRevision",
+          "parentIds"
+        ],
+        "additionalProperties": false
+      },
+      "MutationBody": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/SyncRequest"
+          },
+          {
+            "$ref": "#/components/schemas/ProjectCreate"
+          },
+          {
+            "$ref": "#/components/schemas/ProjectUpdate"
+          },
+          {
+            "$ref": "#/components/schemas/TaskCreate"
+          },
+          {
+            "$ref": "#/components/schemas/TaskUpdate"
+          },
+          {
+            "$ref": "#/components/schemas/TaskParentsCommand"
+          }
+        ],
+        "description": "Match the resource query: project-sync=SyncRequest; projects=ProjectCreate/ProjectUpdate; tasks=TaskCreate/TaskUpdate; task-parents=TaskParentsCommand. Query and body form one operation; body shapes may overlap."
+      },
+      "ProjectRecord": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/PortalId"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "externalId": {
+            "$ref": "#/components/schemas/ExternalId"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 50000
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high",
+              "urgent"
+            ]
+          },
+          "startOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "dueOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "planned",
+              "active",
+              "on-hold",
+              "completed",
+              "cancelled",
+              "archived"
+            ]
+          },
+          "ownerId": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PortalId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "personal",
+              "group",
+              "organization"
+            ]
+          },
+          "groupId": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PortalId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "accessUserIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/components/schemas/PortalId"
+            }
+          },
+          "accessGroupIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/components/schemas/PortalId"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "name"
+        ],
+        "additionalProperties": true
+      },
+      "TaskRecord": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/PortalId"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "version": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "externalId": {
+            "$ref": "#/components/schemas/ExternalId"
+          },
+          "projectId": {
+            "$ref": "#/components/schemas/PortalId"
+          },
+          "ownerId": {
+            "$ref": "#/components/schemas/PortalId"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "personal",
+              "group",
+              "organization"
+            ]
+          },
+          "groupId": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PortalId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "accessUserIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/components/schemas/PortalId"
+            }
+          },
+          "accessGroupIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/components/schemas/PortalId"
+            }
+          },
+          "fields": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "body": {
+                "type": "string",
+                "maxLength": 50000
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "todo",
+                  "in-progress",
+                  "done"
+                ]
+              },
+              "due": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "assigneeId": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/PortalId"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "projectId": {
+                "$ref": "#/components/schemas/PortalId"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "projectId",
+          "fields"
+        ],
+        "additionalProperties": true
+      },
+      "SyncTaskResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/TaskRecord"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "created",
+                  "updated",
+                  "unchanged",
+                  "preserved"
+                ]
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      },
+      "SyncResult": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProjectRecord"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "created",
+                      "resolved"
+                    ]
+                  }
+                },
+                "required": [
+                  "action"
+                ],
+                "additionalProperties": true
+              }
+            ]
+          },
+          "tasks": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/SyncTaskResult"
+            }
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "created": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "updated": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unchanged": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "preserved": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "created",
+              "updated",
+              "unchanged",
+              "preserved"
+            ],
+            "additionalProperties": true
+          },
+          "dryRun": {
+            "type": "boolean"
+          },
+          "runId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "project",
+          "tasks",
+          "summary",
+          "dryRun"
+        ],
+        "additionalProperties": true
+      },
+      "ProjectPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/ProjectRecord"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "additionalProperties": true
+      },
+      "TaskPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/TaskRecord"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "additionalProperties": true
+      },
+      "TaskParentsResult": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "$ref": "#/components/schemas/PortalId"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "parentIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/PortalId"
+            }
+          }
+        },
+        "required": [
+          "taskId",
+          "revision",
+          "parentIds"
+        ],
+        "additionalProperties": true
+      },
+      "Capabilities": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "const": "1"
+          },
+          "applicationVersion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "projects.read",
+                "projects.write",
+                "projects.create",
+                "tasks.read",
+                "tasks.write",
+                "task-links.write"
+              ]
+            }
+          },
+          "limits": {
+            "type": "object",
+            "properties": {
+              "syncTasks": {
+                "const": 50
+              },
+              "requestBytes": {
+                "const": 1048576
+              },
+              "pageSize": {
+                "const": 100
+              }
+            },
+            "required": [
+              "syncTasks",
+              "requestBytes",
+              "pageSize"
+            ],
+            "additionalProperties": true
+          },
+          "features": {
+            "type": "object",
+            "properties": {
+              "atomicSync": {
+                "const": true
+              },
+              "dryRun": {
+                "const": true
+              },
+              "fieldMerge": {
+                "const": true
+              },
+              "inferredDeletion": {
+                "const": false
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "version",
+          "resources",
+          "scopes",
+          "limits",
+          "features"
+        ],
+        "additionalProperties": true
+      },
+      "SuccessEnvelope": {
+        "type": "object",
+        "properties": {
+          "apiVersion": {
+            "const": "1"
+          },
+          "requestId": {
+            "$ref": "#/components/schemas/PortalId"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Capabilities"
+              },
+              {
+                "$ref": "#/components/schemas/ProjectPage"
+              },
+              {
+                "$ref": "#/components/schemas/TaskPage"
+              },
+              {
+                "$ref": "#/components/schemas/ProjectRecord"
+              },
+              {
+                "$ref": "#/components/schemas/TaskRecord"
+              },
+              {
+                "$ref": "#/components/schemas/TaskParentsResult"
+              },
+              {
+                "$ref": "#/components/schemas/SyncResult"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "project": {
+                    "$ref": "#/components/schemas/ProjectRecord"
+                  }
+                },
+                "required": [
+                  "project"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "task": {
+                    "$ref": "#/components/schemas/TaskRecord"
+                  },
+                  "parentIds": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "maxItems": 100,
+                    "items": {
+                      "$ref": "#/components/schemas/PortalId"
+                    }
+                  }
+                },
+                "required": [
+                  "task"
+                ],
+                "additionalProperties": true
+              }
+            ]
+          },
+          "replayed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "apiVersion",
+          "requestId",
+          "data"
+        ],
+        "additionalProperties": true
+      },
+      "ErrorEnvelope": {
+        "type": "object",
+        "properties": {
+          "apiVersion": {
+            "const": "1"
+          },
+          "requestId": {
+            "$ref": "#/components/schemas/PortalId"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "apiVersion",
+          "requestId",
+          "error"
+        ],
+        "additionalProperties": true
+      }
+    }
+  }
+}

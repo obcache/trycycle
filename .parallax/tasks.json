@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "tasks": [
+    {
+      "externalId": "todo:901d7473-3ce2-4e75-9004-81b37b187eba",
+      "fields": {
+        "title": "Define the first concrete project objective.",
+        "body": "Source: docs/planning/To-do.md\nContext: Current Objective",
+        "status": "todo"
+      }
+    },
+    {
+      "externalId": "todo:365a4960-5b1b-43a3-bfaf-047a376cc365",
+      "fields": {
+        "title": "Replace this starter checklist with actionable tasks.",
+        "body": "Source: docs/planning/To-do.md\nContext: Next Actions",
+        "status": "todo"
+      }
+    },
+    {
+      "externalId": "todo:dce405d1-25cf-4245-b253-1c7fe0571561",
+      "fields": {
+        "title": "Add acceptance criteria for the first milestone.",
+        "body": "Source: docs/planning/To-do.md\nContext: Next Actions",
+        "status": "todo"
+      }
+    },
+    {
+      "externalId": "todo:d3066807-1b49-43b9-9ead-85be832e2655",
+      "fields": {
+        "title": "Link important decisions back to docs/dev-ledger.md.",
+        "body": "Source: docs/planning/To-do.md\nContext: Next Actions",
+        "status": "todo"
+      }
+    },
+    {
+      "externalId": "todo:752013f1-cb79-433d-af87-541f0b54d3e4",
+      "fields": {
+        "title": "Once the app stack is selected, update tools/project-mgmt/version-sync.js for stack-specific version files.",
+        "body": "Source: docs/planning/To-do.md\nContext: Next Actions",
+        "status": "todo"
+      }
+    },
+    {
+      "externalId": "todo:5c8f2283-24b7-412a-b94e-765c73066101",
+      "fields": {
+        "title": "Review docs/PROJECT_FOUNDATION.md and implement the user's requested functionality within its selected environment.",
+        "body": "Source: docs/planning/To-do.md\nContext: Next Actions",
+        "status": "todo"
+      }
+    },
+    {
+      "externalId": "todo:a723d220-8e00-4a8b-934c-e0be53a2ed7a",
+      "fields": {
+        "title": "Evaluate the initial functional request, resolve necessary ambiguities, and expand PROJECT_FUNCTIONALITY.md before substantial implementation.",
+        "body": "Source: docs/planning/To-do.md\nContext: Next Actions",
+        "status": "todo"
+      }
+    },
+    {
+      "externalId": "todo:05dd5078-88c8-4fdd-9d15-c1927976b671",
+      "fields": {
+        "title": "After finalizing the structure, reconcile package.json, manifest.json and docs with the implemented layout and commands.",
+        "body": "Source: docs/planning/To-do.md\nContext: Next Actions",
+        "status": "todo"
+      }
+    },
+    {
+      "externalId": "todo:466bef95-20b0-4b99-8d6c-f4cff2753aa7",
+      "fields": {
+        "title": "Capture future ideas here until they are promoted into Current Objective or Next Actions.",
+        "body": "Source: docs/planning/To-do.md\nContext: Backlog",
+        "status": "todo"
+      }
+    },
+    {
+      "externalId": "todo:332f76ed-79f7-419f-a0a4-22e8ae3a48a3",
+      "fields": {
+        "title": "List unresolved assumptions, external dependencies, and decisions needed.",
+        "body": "Source: docs/planning/To-do.md\nContext: Risks And Questions",
+        "status": "todo"
+      }
+    },
+    {
+      "externalId": "todo:bd76ad10-e2ec-474a-b85e-0dba40d8c6cb",
+      "fields": {
+        "title": "Initial planning file created.",
+        "body": "Source: docs/planning/To-do.md\nContext: Done",
+        "status": "done"
+      }
+    },
+    {
+      "externalId": "todo:95e0983c-ed98-4277-8a4e-a0bfc8dd14e2",
+      "fields": {
+        "title": "Replace README outline text with project-specific content.",
+        "body": "Source: docs/dev-ledger.md\nContext: [2026-12-15] Initial Project Bootstrap (Status: Complete)",
+        "status": "todo"
+      }
+    },
+    {
+      "externalId": "todo:bf27805d-848b-4695-ab31-1e7a0ebc06f5",
+      "fields": {
+        "title": "Add build, test, and deployment commands once the application stack is chosen.",
+        "body": "Source: docs/dev-ledger.md\nContext: [2026-12-15] Initial Project Bootstrap (Status: Complete)",
+        "status": "todo"
+      }
+    },
+    {
+      "externalId": "todo:f31b8538-1282-409f-8953-aa17d91f290c",
+      "fields": {
+        "title": "After choosing the application stack, update version tooling for all real version locations.",
+        "body": "Source: docs/dev-ledger.md\nContext: [2026-12-15] Initial Project Bootstrap (Status: Complete)",
+        "status": "todo"
+      }
+    },
+    {
+      "externalId": "todo:7a9111b4-e9a0-4643-910a-4c0a583c721f",
+      "fields": {
+        "title": "Reconcile package.json, manifest.json, foundation and docs once the structure is finalized.",
+        "body": "Source: docs/dev-ledger.md\nContext: [2026-12-15] Initial Project Bootstrap (Status: Complete)",
+        "status": "todo"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "trycycle",
+  "version": "0.1.0",
+  "private": false,
+  "description": "desktop game where a clown on a unicycle juggling bowling pins has to guided left or right to keep the pins in the air",
+  "devDependencies": {
+    "sharp": "^0.35.5"
+  },
+  "scripts": {
+    "build": "node tools/project-mgmt/stack-command.js build",
+    "dev": "node tools/project-mgmt/stack-command.js dev",
+    "test": "node tools/project-mgmt/stack-command.js test",
+    "package": "npm run build && node tools/packaging/build-inno.cjs",
+    "package:assets": "node tools/packaging/prepare-inno-assets.cjs",
+    "deploy:check": "node tools/project-mgmt/stack-command.js deploy:check",
+    "todo": "node tools/project-mgmt/todo.js list",
+    "todo:add": "node tools/project-mgmt/todo.js add",
+    "ledger:list": "node tools/project-mgmt/ledger.js list",
+    "ledger:message": "node tools/project-mgmt/ledger.js message",
+    "handoff": "node tools/project-mgmt/handoff.js",
+    "version:show": "node tools/project-mgmt/version-show.js",
+    "version:sync": "node tools/project-mgmt/version-sync.js",
+    "version:bump:patch": "node tools/project-mgmt/version-bump.js patch",
+    "version:bump:minor": "node tools/project-mgmt/version-bump.js minor",
+    "version:bump:major": "node tools/project-mgmt/version-bump.js major",
+    "commit": "node tools/project-mgmt/commit-release.js patch",
+    "commit:minor": "node tools/project-mgmt/commit-release.js minor",
+    "commit:major": "node tools/project-mgmt/commit-release.js major",
+    "pm:sync": "node tools/integrations/pm-sync.mjs",
+    "pm:sync:dry": "node tools/integrations/pm-sync.mjs --dry-run",
+    "pm:collect": "node tools/integrations/pm-sync.mjs --collect-only",
+    "postbuild": "node tools/integrations/pm-sync.mjs --after-build",
+    "postpackage": "node tools/integrations/pm-sync.mjs --after-build"
+  }
+}
